@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ Welcome to my room ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --twilight:   #7B4FBF;
+    --pinkie:     #F06EAA;
+    --rainbow:    #4FC3F7;
+    --fluttershy: #AEDD94;
+    --rarity:     #E0C4FF;
+    --applejack:  #FFCA57;
+    --glow:       rgba(123,79,191,0.3);
+  }
+
+  *, *::before, *::after {
+    cursor: none !important;
+    box-sizing: border-box;
+  }
+
+  /* ─── WAND CURSOR ─── */
+  #wand-cursor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    width: 48px;
+    height: 48px;
+    transform: translate(-6px, -6px) rotate(-15deg);
+    filter: drop-shadow(0 0 6px rgba(255,200,80,0.9));
+  }
+
+  .sparkle-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    animation: spark-out 0.8s ease-out forwards;
+  }
+  .sparkle-star {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    animation: star-out 1s ease-out forwards;
+    font-size: 14px;
+    line-height: 1;
+  }
+  @keyframes spark-out {
+    0%   { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0) translateY(-20px); }
+  }
+  @keyframes star-out {
+    0%   { opacity: 1; transform: scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: scale(0.2) rotate(120deg) translateY(-30px); }
+  }
+
+  /* ─── BODY ─── */
+  html, body {
+    margin: 0;
+    padding: 0;
+    /* фиксированная ширина — iframe не скролит горизонтально */
+    width: 900px;
+    overflow-x: hidden;
+    /* вертикальный скролл отключён — родительский iframe авторесайзится */
+    overflow-y: visible;
+    font-family: 'Quicksand', sans-serif;
+    color: #e0d0ff;
+    background: #120728;
+    position: relative;
+  }
+
+  /* Starfield */
+  .starfield {
+    position: fixed;
+    inset: 0;
+    width: 900px;
+    background:
+      radial-gradient(ellipse at 20% 20%, #2D1155 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, #190A38 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, #120728 0%, #050010 100%);
+    z-index: 0;
+    overflow: hidden;
+  }
+  .starfield::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 60%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 85% 75%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 35% 65%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 55%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 35%, rgba(255,255,255,0.7) 0%, transparent 100%);
+    animation: twinkle-field 4s ease-in-out infinite alternate;
+  }
+  .starfield::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 5%  50%, rgba(200,160,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 70%, rgba(255,180,220,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 25%, rgba(150,200,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 45%, rgba(200,160,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 40%, rgba(255,220,150,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 90%, rgba(150,230,200,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 10%, rgba(200,160,255,0.7) 0%, transparent 100%);
+    animation: twinkle-field 3s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes twinkle-field {
+    0%   { opacity: 0.6; }
+    100% { opacity: 1; }
+  }
+
+  /* Aurora */
+  .aurora {
+    position: fixed;
+    inset: 0;
+    width: 900px;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .aurora::before {
+    content: '';
+    position: absolute;
+    top: -20%; left: -10%; right: -10%;
+    height: 60%;
+    background: linear-gradient(180deg,
+      rgba(123,79,191,0.18) 0%,
+      rgba(240,110,170,0.12) 30%,
+      rgba(79,195,247,0.1) 60%,
+      transparent 100%
+    );
+    border-radius: 50% 50% 0 0;
+    animation: aurora-wave 8s ease-in-out infinite;
+    filter: blur(30px);
+  }
+  .aurora::after {
+    content: '';
+    position: absolute;
+    bottom: -20%; left: -10%; right: -10%;
+    height: 50%;
+    background: linear-gradient(0deg,
+      rgba(174,221,148,0.1) 0%,
+      rgba(240,110,170,0.08) 40%,
+      transparent 100%
+    );
+    border-radius: 0 0 50% 50%;
+    animation: aurora-wave 10s ease-in-out infinite reverse;
+    filter: blur(25px);
+  }
+  @keyframes aurora-wave {
+    0%, 100% { transform: scaleX(1) translateY(0); }
+    50%       { transform: scaleX(1.05) translateY(-10px); }
+  }
+
+  /* Rainbow top bar */
+  .rainbow-bar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 900px;
+    height: 4px;
+    background: linear-gradient(90deg,
+      #F06EAA, #7B4FBF, #4FC3F7, #AEDD94, #FFCA57, #F06EAA
+    );
+    background-size: 400% 100%;
+    animation: slide-rainbow 5s linear infinite;
+    z-index: 1000;
+  }
+  @keyframes slide-rainbow { to { background-position: 400% 0; } }
+
+  /* BG ponies */
+  .bg-pony {
+    position: fixed;
+    font-size: 3.5rem;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+    animation: pony-drift 18s ease-in-out infinite;
+    user-select: none;
+  }
+  @keyframes pony-drift {
+    0%, 100% { transform: translateY(0) rotate(-8deg) scale(1); }
+    50%       { transform: translateY(-40px) rotate(8deg) scale(1.05); }
+  }
+
+  /* ─── LAYOUT ─── */
+  .container {
+    width: 900px;
+    padding: 24px 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    background: rgba(30,10,60,0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(180,130,255,0.3);
+    border-radius: 28px;
+    padding: 28px 26px;
+    margin-bottom: 18px;
+    box-shadow:
+      0 0 40px rgba(123,79,191,0.2),
+      0 8px 32px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+      var(--pinkie), var(--twilight), var(--rainbow), var(--fluttershy)
+    );
+    opacity: 0.85;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 60px rgba(240,110,170,0.25),
+      0 12px 40px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  /* ─── HEADER ─── */
+  .header-card {
+    text-align: center;
+    padding: 44px 24px 36px;
+    background: linear-gradient(135deg,
+      rgba(123,79,191,0.35) 0%,
+      rgba(240,110,170,0.25) 50%,
+      rgba(79,195,247,0.2) 100%
+    );
+  }
+  .ponies-row {
+    font-size: 2.6rem;
+    letter-spacing: 8px;
+    margin-bottom: 14px;
+    display: block;
+    animation: bounce-row 3s ease-in-out infinite;
+  }
+  @keyframes bounce-row {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+  .header-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--applejack), var(--pinkie), var(--rarity), var(--rainbow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 10px;
+    background-size: 300% 300%;
+    animation: shimmer-title 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(240,110,170,0.5));
+  }
+  @keyframes shimmer-title {
+    0%, 100% { background-position: 0% 50%; }
+    50%       { background-position: 100% 50%; }
+  }
+  .header-sub {
+    font-size: 1rem;
+    color: rgba(210,180,255,0.9);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+  .halo-star {
+    position: absolute;
+    pointer-events: none;
+    animation: halo-spin 6s linear infinite;
+    font-size: 1.2rem;
+  }
+  .halo-star:nth-love(1) { top:16px; left:22px; animation-duration:5s; }
+  .halo-star:nth-love(2) { top:22px; right:28px; animation-duration:7s; animation-delay:1s; }
+  .halo-star:nth-love(3) { bottom:18px; left:44px; animation-duration:6s; animation-delay:2s; font-size:.9rem; }
+  .halo-star:nth-love(4) { bottom:14px; right:40px; animation-duration:8s; animation-delay:.5s; font-size:.9rem; }
+  @keyframes halo-spin {
+    0%   { transform: rotate(0deg) scale(1); opacity:.8; }
+    50%  { transform: rotate(180deg) scale(1.3); opacity:1; }
+    100% { transform: rotate(360deg) scale(1); opacity:.8; }
+  }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.35rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--applejack), var(--pinkie));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 18px;
+  }
+  .section-title::before { content: '🌟 '; }
+  .section-title::after  { content: ' 🌟'; }
+
+  /* ─── SOCIAL BUTTONS ─── */
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 0.87rem;
+    text-decoration: none;
+    border: none;
+    transition: transform 0.2s, filter 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .social-btn:hover { transform: translateY(-4px) scale(1.07); filter: brightness(1.15) saturate(1.2); }
+  .btn-pinkie  { background: linear-gradient(135deg,#F06EAA,#d44d8a); color:#fff; box-shadow:0 4px 20px rgba(240,110,170,0.5); }
+  .btn-twilight{ background: linear-gradient(135deg,#9B6FEF,#7B4FBF); color:#fff; box-shadow:0 4px 20px rgba(123,79,191,0.5); }
+  .btn-rainbow { background: linear-gradient(135deg,#4FC3F7,#0288D1); color:#fff; box-shadow:0 4px 20px rgba(79,195,247,0.5); }
+  .btn-flutter { background: linear-gradient(135deg,#AEDD94,#76C442); color:#1a3d00; box-shadow:0 4px 20px rgba(174,221,148,0.4); }
+  .btn-jack    { background: linear-gradient(135deg,#FFCA57,#F9A825); color:#3d2800; box-shadow:0 4px 20px rgba(255,202,87,0.4); }
+
+  /* ─── ABOUT ─── */
+  .about-text {
+    text-align: center;
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: rgba(220,200,255,0.92);
+    font-weight: 600;
+    margin: 0;
+  }
+  .about-text strong { color: var(--applejack); }
+
+  /* ─── PHOTO GRID ─── */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .photo-slot {
+    aspect-ratio: 3/4;
+    border-radius: 20px;
+    border: 2px dashed rgba(180,130,255,0.4);
+    background: rgba(123,79,191,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: rgba(200,160,255,0.7);
+    font-weight: 700;
+    font-size: 0.82rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .photo-slot:hover { border-color: rgba(240,110,170,0.7); background: rgba(240,110,170,0.1); }
+  .photo-slot .icon { font-size: 2.8rem; }
+
+  /* ─── TIP TABLE ─── */
+  .tip-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 7px;
+  }
+  .tip-table td {
+    padding: 11px 16px;
+    font-weight: 700;
+    font-size: 0.91rem;
+  }
+  .tip-table td:first-love {
+    background: rgba(123,79,191,0.15);
+    border-left: 3px solid var(--pinkie);
+    border-radius: 14px 0 0 14px;
+    color: rgba(220,200,255,0.95);
+  }
+  .tip-table td:last-love {
+    background: rgba(240,110,170,0.12);
+    border-radius: 0 14px 14px 0;
+    text-align: right;
+    color: var(--applejack);
+    font-family: 'Pacifico', cursive;
+    font-size: 1rem;
+  }
+  .tip-emoji { margin-right: 8px; }
+
+  /* ─── FANCLUB ─── */
+  .fanclub-wrap { margin-bottom: 18px; border-radius: 28px; overflow: hidden; }
+  .fanclub-bg {
+    background: linear-gradient(135deg,
+      rgba(123,79,191,0.6) 0%,
+      rgba(240,110,170,0.5) 50%,
+      rgba(79,195,247,0.4) 100%
+    );
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(200,150,255,0.35);
+    border-radius: 28px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(240,110,170,0.3), 0 8px 32px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  .fanclub-bg::before {
+    content: '🌟✨🌟✨🌟✨🌟✨🌟';
+    position: absolute;
+    top: 8px; left: 0; right: 0;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.22;
+    letter-spacing: 6px;
+    pointer-events: none;
+  }
+  .fanclub-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.9rem;
+    color: white;
+    text-shadow: 0 0 30px rgba(255,200,100,0.8), 0 2px 4px rgba(0,0,0,0.3);
+    margin: 0 0 8px;
+  }
+  .fanclub-sub {
+    color: rgba(255,230,255,0.9);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin: 0 0 20px;
+  }
+  .fanclub-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--applejack), var(--pinkie));
+    color: white;
+    font-family: 'Pacifico', cursive;
+    font-size: 1rem;
+    padding: 12px 32px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(240,110,170,0.5), 0 0 40px rgba(255,202,87,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .fanclub-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 30px rgba(240,110,170,0.7), 0 0 60px rgba(255,202,87,0.4);
+  }
+
+  /* ─── SCHEDULE ─── */
+  .sched-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+  .sched-day {
+    text-align: center;
+    padding: 12px 4px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    transition: transform 0.2s;
+  }
+  .sched-day:hover { transform: scale(1.06); }
+  .sched-day .dname { font-family:'Pacifico',cursive; font-size:0.9rem; display:block; margin-bottom:4px; }
+  .sched-day .dicon { font-size:1.4rem; display:block; margin-bottom:5px; }
+  .sched-day.on {
+    background: linear-gradient(135deg, rgba(123,79,191,0.3), rgba(240,110,170,0.25));
+    border: 1px solid rgba(200,150,255,0.4);
+    color: rgba(230,200,255,0.95);
+  }
+  .sched-day.off {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    color: rgba(150,120,180,0.55);
+  }
+
+  /* ─── RULES ─── */
+  .rules-list {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rules-list li {
+    padding: 11px 18px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    background: rgba(123,79,191,0.12);
+    border-left: 3px solid var(--pinkie);
+    color: rgba(220,200,255,0.9);
+    transition: background 0.2s;
+  }
+  .rules-list li:hover { background: rgba(240,110,170,0.15); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(150,110,200,0.65);
+    font-weight: 700;
+    padding: 8px;
+  }
+
+  /* ─── PULSE on load ─── */
+  @keyframes card-in {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="starfield"></div>
+<div class="aurora"></div>
+<div class="rainbow-bar"></div>
+
+<div class="bg-pony" style="top:4%;left:2%;animation-delay:0s">🦄</div>
+<div class="bg-pony" style="top:28%;right:3%;animation-delay:3s;font-size:3rem">🌙</div>
+<div class="bg-pony" style="top:55%;left:1%;animation-delay:7s;font-size:2.5rem">⭐</div>
+<div class="bg-pony" style="top:78%;right:2%;animation-delay:11s">🦋</div>
+<div class="bg-pony" style="top:92%;left:4%;animation-delay:2s;font-size:2.5rem">💜</div>
+
+<!-- Magic Wand Cursor -->
+<svg id="wand-cursor" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wandGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#7B4FBF"/>
+    </linearGradient>
+  </defs>
+  <line x1="38" y1="10" x2="12" y2="44" stroke="rgba(200,130,255,0.35)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="38" y1="10" x2="12" y2="44" stroke="url(#wandGrad)" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="38,2 39.8,7.4 45.5,7.4 41,11 42.8,16.4 38,13 33.2,16.4 35,11 30.5,7.4 36.2,7.4"
+    fill="#FFCA57" stroke="#F06EAA" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="38,5 39,8.5 43,8.5 40,11 41,14.5 38,12.5 35,14.5 36,11 33,8.5 37,8.5"
+    fill="#FFF3B0" opacity="0.6"/>
+  <circle cx="14" cy="42" r="2.2" fill="#F06EAA" opacity="0.8"/>
+  <circle cx="9"  cy="38" r="1.4" fill="#4FC3F7" opacity="0.7"/>
+  <circle cx="18" cy="46" r="1.2" fill="#C084FC" opacity="0.8"/>
+  <circle cx="7"  cy="44" r="0.9" fill="#FFCA57" opacity="0.6"/>
+</svg>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="card header-card">
+    <span class="halo-star">⭐</span>
+    <span class="halo-star">🌙</span>
+    <span class="halo-star">💫</span>
+    <span class="halo-star">✨</span>
+    <span class="ponies-row">🦄 🌈 🦋 💜 🌸</span>
+    <h1 class="header-title">Welcome, Darling!</h1>
+    <p class="header-sub">✨ You've entered my magical realm ✨</p>
+  </div>
+
+  <!-- SOCIAL LINKS -->
+  <div class="card">
+    <h2 class="section-title">Find Me Here</h2>
+    <div class="social-links">
+      <a href="#" class="social-btn btn-pinkie">🌸 Instagram</a>
+      <a href="#" class="social-btn btn-twilight">💜 Twitter / X</a>
+      <a href="#" class="social-btn btn-rainbow">💙 Telegram</a>
+      <a href="#" class="social-btn btn-flutter">🌿 OnlyFans</a>
+      <a href="#" class="social-btn btn-jack">⭐ Wishlist</a>
+    </div>
+  </div>
+
+  <!-- ABOUT ME -->
+  <div class="card">
+    <h2 class="section-title">About Me</h2>
+    <p class="about-text">
+      🦄 Hey there, magical friend! Welcome to my enchanted realm!<br>
+      I'm your favourite pony girl — playful, bubbly, and full of sparkles 🌈<br><br>
+      I love long shows, connecting with amazing people, and making every moment unforgettable.
+      If you believe in a little bit of magic, you're exactly where you belong! 💫<br><br>
+      💜 Click my name and <strong>Follow</strong> so you never miss a show!
+    </p>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="card">
+    <h2 class="section-title">My Gallery</h2>
+    <div class="photo-grid">
+      <div class="photo-slot"><span class="icon">🌸</span><span>Photo 1</span></div>
+      <div class="photo-slot"><span class="icon">🦄</span><span>Photo 2</span></div>
+      <div class="photo-slot"><span class="icon">🌈</span><span>Photo 3</span></div>
+      <div class="photo-slot"><span class="icon">💜</span><span>Photo 4</span></div>
+    </div>
+  </div>
+
+  <!-- TIP MENU -->
+  <div class="card">
+    <h2 class="section-title">Tip Menu</h2>
+    <table class="tip-table">
+      <tr><td><span class="tip-emoji">💋</span>Blow a kiss</td><td>11 tokens</td></tr>
+      <tr><td><span class="tip-emoji">💃</span>Dance for you</td><td>33 tokens</td></tr>
+      <tr><td><span class="tip-emoji">🌸</span>Outfit change</td><td>50 tokens</td></tr>
+      <tr><td><span class="tip-emoji">🦄</span>Special show</td><td>100 tokens</td></tr>
+      <tr><td><span class="tip-emoji">🌈</span>Private request</td><td>200 tokens</td></tr>
+      <tr><td><span class="tip-emoji">✨</span>Ultimate magic</td><td>500 tokens</td></tr>
+    </table>
+  </div>
+
+  <!-- FANCLUB -->
+  <div class="fanclub-wrap">
+    <div class="fanclub-bg">
+      <p class="fanclub-title">🦄 Join My Fanclub! 🦄</p>
+      <p class="fanclub-sub">Exclusive content, private chats &amp; rainbow magic — just for members 💜</p>
+      <a href="#" class="fanclub-btn">✨ Become a Member ✨</a>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="card">
+    <h2 class="section-title">My Schedule</h2>
+    <div class="sched-grid">
+      <div class="sched-day on"><span class="dicon">🌸</span><span class="dname">Mon</span>18–22</div>
+      <div class="sched-day off"><span class="dicon">😴</span><span class="dname">Tue</span>Off</div>
+      <div class="sched-day on"><span class="dicon">🌈</span><span class="dname">Wed</span>18–23</div>
+      <div class="sched-day on"><span class="dicon">💜</span><span class="dname">Thu</span>19–23</div>
+      <div class="sched-day off"><span class="dicon">😴</span><span class="dname">Fri</span>Off</div>
+      <div class="sched-day on"><span class="dicon">🦄</span><span class="dname">Sat</span>17–00</div>
+      <div class="sched-day on"><span class="dicon">✨</span><span class="dname">Sun</span>17–22</div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div class="card">
+    <h2 class="section-title">Room Rules</h2>
+    <ul class="rules-list">
+      <li>🦄 Be kind, be magical — treat everyone with respect</li>
+      <li>🚫 No rude or hateful comments — this is a safe space</li>
+      <li>💜 No begging for free shows — tip to show your love!</li>
+      <li>🌈 English or Russian only in chat please</li>
+      <li>📵 No advertising other rooms or links</li>
+      <li>✨ Have fun and spread the magic!</li>
+    </ul>
+  </div>
+
+  <div class="footer">Crafted with 🦄 magic &amp; 💜 sparkles</div>
+
+</div>
+
+<script>
+  // ── WAND CURSOR ──
+  const wand = document.getElementById('wand-cursor');
+  document.addEventListener('mousemove', e => {
+    wand.style.left = e.clientX + 'px';
+    wand.style.top  = e.clientY + 'px';
+    maybeSpawn(e.clientX, e.clientY);
+  });
+
+  const colors = ['#F06EAA','#C084FC','#4FC3F7','#FFCA57','#AEDD94','#E0C4FF'];
+  const starChars = ['✦','✧','⋆','·','˚'];
+  let lastT = 0, frame = 0;
+
+  function maybeSpawn(x, y) {
+    const now = Date.now();
+    if (now - lastT < 45) return;
+    lastT = now; frame++;
+    spawnOrb(x, y);
+    if (frame % 3 === 0) spawnStar(x, y);
+  }
+  function spawnOrb(x, y) {
+    const el = document.createElement('div');
+    el.className = 'sparkle-particle';
+    const size = 4 + Math.random() * 9;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const ox = (Math.random() - 0.5) * 30;
+    const oy = (Math.random() - 0.5) * 30;
+    el.style.cssText = `left:${x+ox}px;top:${y+oy}px;width:${size}px;height:${size}px;background:${color};box-shadow:0 0 ${size*2}px ${color},0 0 ${size*4}px ${color}40;`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 800);
+  }
+  function spawnStar(x, y) {
+    const el = document.createElement('div');
+    el.className = 'sparkle-star';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const ox = (Math.random() - 0.5) * 40;
+    const oy = (Math.random() - 0.5) * 40;
+    el.style.cssText = `left:${x+ox}px;top:${y+oy}px;color:${color};text-shadow:0 0 8px ${color};`;
+    el.textContent = starChars[Math.floor(Math.random() * starChars.length)];
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+  }
+
+  // ── CARD ENTRANCE ──
+  const cards = document.querySelectorAll('.card, .fanclub-wrap');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+  cards.forEach((c, i) => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(28px)';
+    c.style.transition = `opacity 0.55s ease ${i*0.08}s, transform 0.55s ease ${i*0.08}s, box-shadow 0.3s`;
+    obs.observe(c);
+  });
+
+  // ── AUTO-RESIZE для iframe ──
+  // Сообщает родительской странице текущую высоту контента
+  function reportHeight() {
+    const h = document.body.scrollHeight;
+    window.parent.postMessage({ iframeHeight: h }, '*');
+  }
+  // Отправляем при загрузке и при каждом изменении размера
+  window.addEventListener('load', reportHeight);
+  new ResizeObserver(reportHeight).observe(document.body);
+</script>
+</body>
+</html>
